@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastian Fennell</title>
+<style>
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #111; background: #fff; }
+  nav { position: fixed; top: 0; left: 0; padding: 40px; }
+  nav a { display: block; color: #999; text-decoration: none; }
+  nav a:hover, nav a.on { color: #111; }
+  nav a.name, nav a.name:hover { color: #142a80; font-size: 18px; margin-bottom: 12px; }
+  main { margin-left: 200px; padding: 40px; max-width: 560px; }
+  section { display: none; }
+  section.on { display: block; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 1em; }
+  li a { color: inherit; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  p { margin: 0 0 1em; }
+  main:has(#sec-books.on) { max-width: none; }
+  #sec-people h3 { font: inherit; color: #999; margin: 0; }
+  #sec-people li { margin: 0; }
+  #sec-books h3 { font: inherit; font-size: min(15px, calc((100vw - 290px) / 65)); color: #999; margin: 0; }
+  #sec-books ul + h3 { margin-top: 24px; }
+  #sec-books li { margin: 0; white-space: nowrap; font-size: min(15px, calc((100vw - 290px) / 65)); }
+  @media (min-width: 900px) { p { white-space: nowrap; } }
+  @media (max-width: 600px) { #sec-books h3 { font-size: 13px; } }
+  @media (max-width: 600px) { #sec-books li { white-space: normal; font-size: 13px; margin: 0 0 4px; padding-left: 2em; text-indent: -2em; } }
+  .essay p { white-space: normal; }
+  .essay ul { list-style: disc; padding-left: 1.2em; }
+  .essay li ul { margin-top: 1em; }
+  .essay ol { margin: 0 0 1em; padding-left: 1.6em; }
+  .essay ol ol { list-style: lower-alpha; margin-top: 1em; }
+  .essay blockquote { margin: 0 0 1em 2em; }
+  .essay .cover { display: block; width: 180px; max-width: 100%; height: auto; margin: 0 0 1.5em; }
+  @media (min-width: 900px) {
+    main:has(.with-cover.on) { max-width: none; }
+    .with-cover.on { display: grid; grid-template-columns: minmax(0, 560px) minmax(240px, 1fr); gap: 40px; align-items: start; }
+    /* cover: centred across the space right of the text, and held at mid-height of the window */
+    .with-cover .cover { width: 240px; margin: 0; justify-self: center; position: sticky; top: 50vh; transform: translateY(-50%); }
+    .with-cover .cover.wide { width: 340px; }
+  }
+  @media (max-width: 899px) { .with-cover.on { display: flex; flex-direction: column-reverse; } .essay .cover.wide { width: 260px; } }
+  .essay .sources { color: #999; font-size: 13px; border-bottom: 1px solid #ddd; padding-bottom: 1em; margin-bottom: 2.5em; }
+  .essay .sources p { margin-bottom: 0.6em; }
+  p a { color: inherit; }
+  .where { position: fixed; left: 40px; bottom: 40px; color: #999; font-size: 12px; white-space: nowrap; }
+  small { color: #999; font-size: inherit; }
+  .mark { display: none; position: fixed; right: 40px; bottom: 40px; width: 162px; height: auto; }
+  body.home .mark { display: block; }
+  @media (max-width: 600px) { .mark { right: 24px; bottom: 24px; width: 99px; } }
+  @media (max-width: 600px) {
+    /* phone: name on its own line, links in a row beneath it, content full width */
+    nav { position: static; padding: 24px 24px 0; display: flex; flex-wrap: wrap; column-gap: 20px; }
+    nav a { padding: 6px 0; white-space: nowrap; }
+    nav a.name { flex-basis: 100%; margin-bottom: 4px; }
+    main { margin: 0; padding: 16px 24px 24px; }
+    .essay { font-size: 16px; }
+    .essay blockquote { margin-left: 1em; }
+    .where { position: static; padding: 24px; }
+    body.home .where { position: fixed; left: 24px; bottom: 24px; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="name" href="#">Sebastian Fennell</a>
+  <a href="#theses">Theses</a>
+  <a href="#books">Reading List</a>
+  <a href="#people">People</a>
+  <a href="#bio">Bio</a></nav>
+<main>
+  <section id="sec-theses">
+    <ul>
+      <li><a href="#act-ii">Act II for AI Holdcos</a> <small>November 2026</small></li>
+      <li><a href="#human-experience">Human Experience Capital Management</a> <small>November 2026</small></li>
+      <li><a href="#multitudes">I am Large, I Contain Multitudes: A Review of <i>Roll the Calls</i></a> <small>October 2026</small></li>
+    </ul>
+  </section>
+  <section id="sec-human-experience" class="essay with-cover" data-nav="theses">
+    <div class="text">
+    <p><b>Human Experience Capital Management</b><br><small>November 2026</small></p>
+    <div class="sources">
+    <p><b><i>This essay was inspired by the following books, articles, &amp; various other media:</i></b></p>
+    <p><b>“Economic Possibilities for Our Grandchildren”</b> by John Maynard Keynes. <i>The Nation and Athenaeum</i>, October 1930. Reprinted in <i>Essays in Persuasion</i>, Macmillan, 1931.</p>
+    <p><b>“Welcome to the Experience Economy”</b> by B. Joseph Pine II and James H. Gilmore. <i>Harvard Business Review</i>, July–August 1998.</p>
+    <p><b>“The New World: Joshua Kushner, Thrive Capital, and the American Dream”</b> by Jeremy Stern. <i>Colossus</i>, October 2025.</p>
+    <p><b>“Performing Arts: The Economic Dilemma”</b> by William J. Baumol and William G. Bowen. <i>Twentieth Century Fund</i>, 1966.</p>
+    <p><b>“The Work of Art in the Age of Mechanical Reproduction”</b> by Walter Benjamin. <i>Zeitschrift für Sozialforschung</i>, 1936. Reprinted in <i>Illuminations</i>, Harcourt, Brace &amp; World, 1968.</p>
+    <p><b>“Social Limits to Growth”</b> by Fred Hirsch. <i>Harvard University Press</i>, 1976.</p>
+    <p><b>“Letter to Thrive Capital Investors”</b> by Joshua Kushner. August 2026.</p>
+    <p><b>“Today we announce Thrive Eternal…”</b> by Joshua Kushner. <i>X</i> (@joshuakushner), April 2026.</p>
+    <p><b>“Letter to Investors”</b> by Leopold Aschenbrenner. <i>Situational Awareness LP</i>, November 2026.</p>
+    <p><b>“Roll the Calls”</b> by Ari Emanuel, with J.R. Moehringer. <i>Alfred A. Knopf</i>, September 2026.</p>
+    </div>
+    <p>On a warm summer evening in Madrid in 1930, John Maynard Keynes stood up to give a rather odd lecture. The great crash was eight months old. A week later US President Herbert Hoover would sign a tariff that would help strangle world trade; within three months the Nazis would become the second-largest political party in Germany. Mr. Keynes, as he had in 1920, lost much of his own fortune in commodities markets. But he was not downbeat.</p>
+    <p>‘I believe this is a wildly mistaken interpretation of what is happening to us,’ he announced to his audience, amongst them his ballerina wife, Lydia, and a handful of Spanish schoolgirls. ‘We are suffering, not from the rheumatics of old age, but from growing pains of over-rapid changes’. The Cambridge economist and Bloomsbury intellectual had not come to the <i>Residencia de Estudiantes</i> to talk about the bust.</p>
+    <p>Instead, he came to talk about the year 2030. The man who once wrote that “in the long run we are all dead” had come to talk about – yes –the long run.</p>
+    <p>Mr. Keynes’ lecture – <i>Economic Possibilities for Our Grandchildren</i> – must have sounded absurd amidst the buckling of most Western economies. He predicted that, barring great wars and a population boom, “the economic problem would be solved’ within a hundred years of his talk. Living standards in advanced economies would be four to eight-times higher, and work would shrink to “three-hour shifts or a fifteen-hour week”. And so there was no need to panic, he told his audience. Compound interest and technical breakthroughs would handle the progress we need, as they since the sixteenth century.</p>
+    <p>It was an odd position for the man who’d argue six years later, in <i>The General Theory of Employment, Interest, and Money</i>, that economies don’t fix themselves. But Mr. Keynes saw the slump as a breakdown, not a decline – a fault in the ignition of an engine that was basically sound. Later, he’d call it ‘magneto trouble’. In the long run, he trusted the machine.</p>
+    <p>The worry Mr. Keynes posed to his audience in that lecture hall in Madrid was what people would do once that machine had done its work. “For the first time since his creation,” he wrote, “man will be faced with his real, his permanent problem”. Not the economic problem, but “how to live wisely and agreeably and well”: how to use his freedom. Mr. Keynes was not sure we could manage it. No country, he thought, could look forward to an age of leisure and abundance “without a dread.”</p>
+    <p>That long run is now four years away.</p>
+    <p>For most of the century after, Mr. Keynes looked wrong. Sure, he was right about the money: living standards in the rich world went up roughly as much as he said they would. But that fifteen-hour work week never came. The grandchildren kept working, spent their gains on bigger houses, worked longer to afford them. The reward for good work, some say, is more work.</p>
+    <p>But that is about to change. The machine Mr. Keynes anticipated in 1930 is arriving in a form he never could’ve imagined: not a bicycle, not Steve Jobs’ ‘bicycle for the mind’, but the mind itself. Artificial intelligence is the first technology built not to help us to think, but to do the thinking. In this way, a mind can be copied, and eventually commoditized.</p>
+    <p>One of the men building the machine has said as much. Live events, Elon Musk once told Hollywood super-agent Ari Emanuel, is the one business model that artificial intelligence can’t disintermediate. <b>This essay is a bet on that idea</b>. The case rests on four forces. Each has been at work for decades, and artificial intelligence is about to accelerate them all.</p>
+    <p><b>Force One: Ohio Consultants and Birthday Cakes</b></p>
+    <p>The first force comes from two consultants in Ohio. In 1998, Joseph Pine and James Gilmore noticed where the wealth Mr. Keynes had predicted was actually going. Consumers, they argued, were spending less on things and more on memorable events. Businesses that wanted to keep up – from IBM to the Rainforest Café – would have to stage them. Writing in the <i>Harvard Business Review</i>, Pine and Gilmore called this ‘the experience economy’. They predicted it would only grow in the decades to come.</p>
+    <p>What was Pine and Gilmore’s evidence? Look no further than birthday cake. In the farm economy, parents would bake birthdays cakes from scratch with flour, sugar, and eggs that cost a few dimes. In the industrial economy, they paid a couple bucks for a box of Betty Crocker mix. In the service economy, they’d spend $10 at the local bakery – five times the price of Mrs. Crocker’s product. And by the late 1990s, Pine and Gilmore argued, many had stopped making the cake or even throwing the party themselves. They paid a few hundred dollars to Chuck E. Cheese to stage the whole afternoon. And the cake was thrown in for free. The experience economy had arrived.</p>
+    <p>Pine and Gilmore’s cake was a ladder. Each rung – the commodity, the good, the service, the experience – was worth more than the one below it. In time, each lower rung became cheap, and value climbed to the next. The consultants’ advice to the business world was blunt, if Shakespearean: every business is a stage. Stop selling the cake, and start selling the afternoon. Now artificial intelligence is about to make the services of the mind cheap, too. That leaves value one place to go: up, into experience.</p>
+    <p><b>Force Two: How quickly can you play Op. 131?</b></p>
+    <p>The second force also arrived as a double act. In 1966, Princeton economists William Baumol and William Bowen set out to explain why orchestras and theatres always seemed to be short of cash. Their answer was simple. A string quartet needs the same four musicians, and the same amount of time, to play Beethoven today as it did when Beethoven was alive. A pin factory can double its output with a better machine; a quartet can’t play Op. 131 in C-sharp minor twice as quickly. So as the rest of the economy grows more productive, live performance grows relatively more expensive. Economists, affectionately, call this Baumol’s ‘cost disease’.</p>
+    <p>For Baumol and Bowen, the second force was a problem. Every year the quartet cost more relative to everything else, and every year the audience had a cheaper option: buy the record, download the MP3, stream it on Spotify. Ticket sales stopped covering the bills, and donors made up the difference. Hence why the name on the door of your local opera house is probably a hedge fund manager’s.</p>
+    <p>However if there is no cheaper option to an experience like the opera, then cost disease becomes a moat. If artificial intelligence halves the price of knowledge work, human needs, etc. – then everything that can’t be replaced (the opera) makes up a bigger part of the bill. No frontier model can make a quartet play faster, a championship fight end sooner, or a wine tasting evening any shorter. As everything around it gets cheaper, the live thing stays as scarce.</p>
+    <p><b>Force Three: Aura-maxxing</b></p>
+    <p>Our third force comes from an exiled German art critic. In 1936, Walter Benjamin asked what happens to an artwork when it can be copied and distributed widely. Eerily matching the twitter lexicon of today, Benjamin said that the original artwork would lose its aura (its presence in one place at one time). Why stand in front of the Mona Lisa when it’s stuck to every fridge door and hung in every tacky hotel lobby? English football agreed: in Britain, Saturday 3pm matches still aren’t televised for fears that fans would stay home.</p>
+    <p>But Benjamin was wrong, and the Mona Lisa was the proof. In 1911 Da Vinci’s work was stolen from the Louvre, and newspapers around the world printed her face. When the museum reopened, a queue formed outside for the first time in its history…to look at the empty wall. The copies hadn’t replaced her; they had advertised her. And that is the third force. The more your copy something, the more people want to see the original.</p>
+    <p>Ninety years after Benjamin, she has a new admirer. In a letter to investors in November 2026, Leopold Aschenbrenner (who some call the Da Vinci of AI investing, to mixed reviews) listed what he expects superintelligence to make worthless: office towers, bonds, gold. What he’d buy instead is the Mona Lisa. Annoyingly though, she belongs to France. The only way to have her is to go see her.</p>
+    <p><b>Force Four: Who can see if we all stand on our tiptoes?</b></p>
+    <p>The fourth force stems from basic human psychology: once everything that can be abundant has been, then people compete for what can’t be multiplied. Fred Hirsch, a former Economist editor, argued this in 1976: some things can’t be shared more widely regardless of how prosperous a society gets. He called them positional goods, because their value comes from other people not having them. “If everyone stands on tiptoes,” he advised, “no one sees better”.</p>
+    <p>Mr. Keynes articulated the same idea in Madrid. In his lecture he divided human needs in two: absolute needs (food, shelter, which can be met) and relative needs (status, which are measured in relation to other people). The second kind, Mr. Keynes argued, may never be satisfied. And Hirsch pointed out that as the first kind gets cheaper, value accrues to the second. Artificial intelligence can clip a Lakers game a billion times and distribute it in seconds. But it cannot add a seat courtside.</p>
+    <p><b>Courtside at the Lakers: Thrive Eternal &amp; MARI</b></p>
+    <p>A courtside seat at a Lakers game is where all four forces meet. Force one (Pine &amp; Gilmore): nobody sitting there is paying for forty-eight minutes of basketball; they are paying for the experience. Force two (Baumol): no machine can make those forty-eight minutes faster or cheaper to stage. Force three (Benjamin’s mistake): every broadcast and every TikTok clip is an advertisement for being there. Force four (Keynes &amp; Hirsch): there are only so many seats.</p>
+    <p>Read together, these forces explain why, in August 2026, Joshua Kushner and Bob Iger agreed to buy Mark Walter’s Lakers stake at a valuation of $12.5bn.</p>
+    <p>Mr. Kushner would appear an unlikely buyer. He has built his investment firm, Thrive Capital, by buying stakes in technology companies that are trying to change the world, from OpenAI and SpaceX to Stripe and Ramp. The Lakers are not trying to change the world, but they do get more valuable as the world changes around them. So in effect, Mr. Kushner and Thrive are making the same bet twice: once on the change, and once on what the change makes scarce.</p>
+    <p>“In a world on abundant intelligence,” Mr. Kushner wrote to Thrive investors in August, “certain scarce human experiences may matter more”. And he put his money where his mouth is. Thrive Eternal, Mr. Kushner’s very own <i>Human Experience Capital Management</i>, was launched in April to buy a small number of scarce assets and hold them for decades. Its first purchase was a stake in the San Francisco Giants, and has been followed by investments in the movie studio A24 and the Lakers.</p>
+    <p>Remember, Elon Musk told Ari Emanuel that live events were the one business that AI couldn’t disintermediate. And Mr. Emanuel took Mr. Musk’s remark to heart with the zeal that one would expect of a swashbuckling, deal-making, mega-agent. In 2025, he raised $2bn with his longtime partner Mark Shapiro to launch a human-experience holding company: MARI. It already owns the Frieze art fairs, Miami and Madrid Opens, and is aiming to do for live events what Live Nation did to concerts. Mr. Emanuel buys events where Mr. Kushner buys teams, but he too is building his own <i>Human Experience Capital Management.</i></p>
+    <p><b>How to Buy the Front Row</b></p>
+    <p>If the smart money is going into basketball teams and art fairs, how does the thoughtful investor build their own Human Experience Capital Management? This is the next question this essay will examine: what the thoughtful human-experience investor does with $100mn.</p>
+    <p>Let’s start by turning our four forces into questions. Is it an experience, or a product? Could a machine do it? Do copies replace the experience, or advertise it? And finally, can anyone easily make any more of it? A courtside seat at the Lakers passes all four. So where can we find more Lakers-type investments?</p>
+    <p>The easiest place to run the test is the stock market, given the number of publicly-traded teams and leagues: the Knicks (MSGK), the Braves (BATRK), Manchester United (MANU), Formula One (FWONK), the UFC/WWE (TKO). But these companies’ past tells us little. Since the ChatGPT release in 2022 these names have roughly matched the S&amp;P500, suggesting that the markets treats them as any other business.</p>
+    <p>Importantly however, a share is not a seat. The Knicks stock values the team at $7.4bn, but Forbes estimates it at $12.6bn. The gap exists because shareholders don’t control the team; each of these companies has an owner who does. And the assets investors want most, like the Lakers or Madrid Open, aren’t listed at all.</p>
+    <p>So our search must go wider than the stock market. This essay scored a hundred human-experience business acquisition candidates against our four forces: teams, tournaments, theatres, nightclubs, restaurants, ski mountains, cable cars, luxury houses, and a few other things that are hard to classify (like seats at Wimbledon and the Royal Albert Hall) each got a score of eight, and three things stood out:</p>
+    <p>First, the owner of the of the room usually beats the one who pays the performers. None of the lowest 24 candidates passed the “who carries the wage bill” question cleanly, whereas most top scorers did. Juventus owns a team, pays its players, and has lost about $1bn of shareholder money. A minor-league baseball club owns the ballpark whilst someone else pays the players (hence why Diamond Baseball Holdings has worked so well).</p>
+    <p>Second, anything that grows by adding more of itself scores badly. All 25 candidates that failed the fixed-supply question finished 64<sup>th</sup> or lower on our list. Soho House exceeded 200,000 members and never turned a profit; The Groucho kept itself at 5,000 and sold for $50m.</p>
+    <p>Third, the top scorers are usually not for sale. Six of the ten businesses that scored 100% on the experience rubric can’t be bought at all, and nor can 19 of the top 43. They belong to families, cities, and trusts: the Masters, St. Andrews, Rao’s, the Indy 500. What you can buy easily on the stock market tended to score lower.</p>
+    <p>Which leaves the thoughtful, human-experience investor with a problem. A hundred million dollars is a fortune, and yet buys 0.8% of the Lakers. There are two ways around this, and the author’s Human Experience Capital Management would use both.</p>
+    <p>The first is to take minority stakes in large teams. American leagues now let investment funds hold minority stakes in their teams, so firms like Arctos own dozens of them. 40% of my theoretical fund would be allocated here. It buys no say and no seat in the owner’s box, but it does offer exposure to top-25 experience assets that aren’t publicly-listed.</p>
+    <p>The second is own smaller experience assets outright. One could literally buy a seat itself: a center court debenture at Wimbledon sells for $300,000, whilst a box at the Royal Albert Hall sits in excess of $3mn. Then a room: Bob Dylan’s Bearsville Theatre in Woodstock is on the market for $8mn, or a small team: a minor-league baseball or soccer club costs about $40mn.</p>
+    <p>One half buys you the front row without any control; the second gives you control of a smaller row. Mr. Kushner can afford both in one asset. But the rest of us will have to build it from two.</p>
+    <p><b>Closing Thoughts</b></p>
+    <p>Mr. Keynes knew all of this all along. In February 1936, the same month that his <i>General Theory</i> was published, a new theatre was opened in Cambridge. He’d found the site, paid the architects, and paid for most of it himself. Lydia even danced there. He bet on the change by buying the market, then bought a theatre to own what the change would make scarce. It took Mr. Kushner another ninety years, but, K is as K does.</p>
+    <p>Interestingly, this essay has perhaps avoided Mr. Keynes’ real question. He did not stand up in Madrid to discuss how to allocate $100mn in 2030. He asked whether we would know how to live when work doesn’t exist. A hundred years of getting richer and we’re still asking ourselves that question, filling the time with work and trying to tiptoe slightly higher than our neighbours.</p>
+    <p>Thrive Eternal can buy the stage, and Human Experience Capital Management will buy the seat. What the audience does with the evening, how it feels, what it remembers, what it looks for next, is Mr. Keynes’ real question. And perhaps that is where the next great business gets built: not in owning the room, but in helping people know what to do once they’re in it.</p>
+    </div>
+    <img class="cover" src="human-experience.jpg" alt="Photograph of a singer in a blue tracksuit and headphones, seated at a studio microphone with eyes closed and one hand raised">
+  </section>
+  <section id="sec-multitudes" class="essay with-cover" data-nav="theses">
+    <div class="text">
+    <p><b>I am Large, I Contain Multitudes: A Review of <i>Roll the Calls</i></b><br><small>October 2026</small></p>
+    <p>Ari Emanuel is always on the phone. Studio chiefs, A-list clients, leaders of the free world — a Rolodex of everyone you’d expect from Hollywood’s preeminent power broker. But throughout <i>Roll the Calls</i>, Emanuel’s line reaches further: to his therapist, to his ghostwriter, to the angry young dyslexic he used to be. By the end, one of those conversations is with you.</p>
+    <p>Like most readers, I came to <i>Roll the Calls</i> for the war stories. And Mr. Emanuel does not disappoint. Unless you enjoy public embarrassment, don’t read Ari’s memoir in a quiet library: four hundred pages of f-bombs, boardroom backstabbing, and run-ins with the famous will have you howling with laughter one page and picking your jaw up off the desk the next. Ever heard someone say, “Respectfully, Mr. Obama, <i>you have no idea what the fuck you’re talking about”</i>? Didn’t think so.</p>
+    <p>If you come for the stories, you’ll stay for the conversations. Beneath the profanity, <i>Roll the Calls</i> is really a book about the many ways a man can talk: raging at a competitor on the phone, piecing together his life story with a ghostwriter, confronting the childhood forces that shaped him with his therapist. And what makes Mr. Emanuel’s book so remarkable is that none of these voices drown out the others. Do they contradict each other? Of course. But that doesn’t mean they can’t coexist. “Do I contradict myself?” Walt Whitman told us in <i>Song of Myself</i>. “Very well then I contradict myself. I am large, I contain multitudes”.</p>
+    <p>Like the first book I read at Columbia, <i>Roll the Calls</i> begins with rage. In Homer’s <i>Iliad</i>, ‘rage’ (‘mēnis’) is the very first word, the wrath of Achilles. For Mr. Emanuel, it is closer to a default setting. Rage, he tells us, is a force for good. Rage is a means to the ends of getting shit done. The only thing between you and your wildest aspirations, we’re told, is a touch of directed anger.</p>
+    <p>But as much as rage is a modus operandi for Mr. Emanuel, it is also a language. Rage is a signal of his seriousness: nothing screams ‘the stakes are real’ like a poor Jew from Chicago actually screaming ‘you’ll never work in this town again’ at you. Rage is equally Ari’s form of advocacy, fighting as a form of loyalty as if to announce to fickle clients, <i>are fuckin’ me? I’m on your side, man</i>. And, perhaps most importantly, rage is the voice for a bullied dyslexic teen who couldn’t win with the written word. Intensity in his speech was Ari’s only way to be heard.</p>
+    <p>Now, the <i>Iliad</i> was never meant to be read silently. For centuries it was performed, sung aloud by bards and recited by rhapsodes to crowds. It was a conversation between a voice and its audience, a fitting ancestor for a man who, since he ‘couldn’t fuckin’ read’, made his fortune speaking on the phone about the business of performances and entertainment. And <i>Roll the Calls</i>, like the <i>Iliad</i>, is another kind of conversation in that it has its own rhapsode.</p>
+    <p>You probably don’t know JR Moehringer, but you’ve likely heard him before. Like Homer’s rhapsodes, Mr. Moehringer has built a career on giving voices to stories that aren’t his own: Andre Agassi’s in <i>Open</i>, Phil Knight’s in <i>Shoe Dog</i>, Prince Harry’s in <i>Spare</i>. But a ghostwritten memoir is rarely a monologue; behind every page of <i>Roll the Calls</i> lies a conversation between two men. Emanuel talks, Moehringer listens, questions, pushes back. If rage is Emanuel’s default mode of conversation, Moehringer is the first person in the book whose job it is to listen.</p>
+    <p>Since he’s fluent in Emanuel’s language, Moehringer makes a perfect rhapsode for Mr. Emanuel’s story. Take Ari’s favorite word: <i>fuck.</i> In <i>The Tender Bar</i>, Moehringer’s own memoir of growing up amongst the regulars of his hometown bar, <i>fuck</i> is taught to him as if it “were a pocketknife or a good suit of clothes”. Young Moehringer learns how <i>fuck</i> could “release anger, scare off enemies, rally allies, make people laugh in spite of themselves”. Ari learned that early too: unleashing anger on rival agents, scaring off lawyers in boardrooms, and, as anyone who reads <i>Roll the Calls</i> in a quiet library will discover, makes people laugh in spite of themselves.</p>
+    <p>But the lesson runs deeper than the word <i>fuck.</i> “<i>Words</i> were the password,” Moehringer writes of the local legends at his uncle’s bar (see Joey D, Smelly, Bob the Cop). Words were the password into his heroes’ room; they turned him from a mascot into “a real person”. Spoken words, profanities, loud and fast, were Emanuel’s password too: to respect, to certainty, to the rooms an angry kid from Chicago usually isn’t allowed into. <i>Roll the Calls</i> is born from two graduates of the same school of rough talk sitting down across from one another. But, as you’ll realize through the memoir, the <i>fuck</i>s of the world only open the door to conversation. What you say inside that little room needs a different kind of listener. In Mr. Emanuel’s case, that listener is Dr. Calm.</p>
+    <p>Mr. Emanuel’s conversations with his therapist are the most complex of any in <i>Roll the Calls</i>. They are not ones he can win by screaming, scheming, or cursing – to Ari’s frustration, they can’t be won at all. But that doesn’t stop Mr. Emanuel from trying. Memories of high school bullies, he insists, can be buried; the whole ‘therapy’ thing can be dismissed as a racket run by five-hundred-dollar-an-hour fools like ‘Dr. Calm’ anyway. And yet time after time, Mr. Emanuel finds himself back in Dr. Calm’s offices, after everything from the pain of a divorce to the triumph of a merger. One Dr. Calm line hits especially hard:</p>
+    <blockquote>‘You’re trying to become God, Ari.’</blockquote>
+    <p>Dr. Calm’s diagnosis would not have surprised Ernest Becker, who argued in <i>The Denial of Death</i> that much of human ambition is an ‘immortality project’, a bid to cheat death by building something that will outlast us. Mr. Emanuel’s project has a name, or several: TKO Holdings controls the UFC and WWE; Endeavor’s client roster makes it one of Hollywood’s most powerful agencies. With every phone call and every closed deal, Mr. Emanuel thinks he gets a step closer to complete certainty – the closest thing a mortal gets to immortality.</p>
+    <p>It takes Mr. Emanuel decades to suspect he is running after a mirage, and the suspicion never hardens into a verdict. He still, at sixty-five years young, loves rolling calls, winning deals, picking fights. Many truths stay on the line, many conversations continue running in the background. That refusal to settle is what keeps <i>Roll the Calls</i> from becoming the nauseating corporate victory lap that most moguls write. It is also why the book doesn’t end when you close it.</p>
+    <p>The final conversation in <i>Roll the Calls</i> is the one the reader has with themselves. I finished Mr. Emanuel’s memoir in my senior year of college, and I’ve been on the line with it ever since: how to reconcile feelings of urgency with a desire for patience, how to live with the childhood forces that drive me, what price I’d really pay for the success I supposedly desire. All of these conversations are happening; <i>Roll the Calls</i> just made them louder.</p>
+    <p>Rarely do these conversations end with an answer. Some run in circles; some contradict each other; some, like Mr. Emanuel’s, ramble for decades without a clear verdict. Whitman understood. We are large, we contain multitudes. Those ongoing, never-decided conversations are the point. “One must imagine Sisyphus happy,” Camus wrote. The boulder keeps rolling back down; the calls keep rolling in. One must imagine Mr. Emanuel happy, too. Δ</p>
+    </div>
+    <img class="cover" src="roll-the-calls.png" alt="Cover of Roll the Calls: A Memoir by Ari Emanuel">
+  </section>
+  <section id="sec-act-ii" class="essay" data-nav="theses">
+    <p><b>Act II for AI Holdcos</b><br><small>November 2026</small></p>
+    <p>“<i>What’s past is prologue</i>” – The Tempest, Act II Scene I.</p>
+    <p>Act I of the AI Holdco Thesis (Long Lake, Beacon, Thrive Holdings, Sequence) rested on three features: (1) fragmented, labor heavy services; (2) small targets acquired at low multiples with equity-led permanent capital, and (3) a central engineering team automating labor cost across its portfolio of assets. This document anticipates the AI Holdco model shifting in 2027 towards the following:</p>
+    <ol>
+      <li><b>Acquisition target size will move up</b>. I expect median deal size to increase materially: automation is a fixed cost, so EBITDA uplift per engineer scales with the revenue it is deployed against. Recent prints suggest this is already happening (see: LLMH’s $6.3bn acquisition of Amex GBT, Thrive’s $15.3bn agreement to buy ADT, and Sequence’s $7.7bn take-private of Baldwin).</li>
+      <li><b>The AI Holdco model will extend beyond cash-flowing assets</b>. I expect permanent capital to enter sectors historically funded by closed-ended vehicles, <u>beginning with Biotech</u>. As AI lowers the cost of drug discovery whilst trials stay expensive, candidates outnumber the capital available to test them, meaning drug development <u>shifts from an operating problem to a capital allocation problem</u>. I see an AI-native vehicle (in the vein of Fairmount Funds, or a Roivant/Royalty hybrid) less than 24mo away.</li>
+      <li><b>Acquisition targets’ internal data will become a significant line item</b>. I expect acquirers to begin assigning explicit value to proprietary operating data in purchase price allocations. By end of 2027, I expect sell-side advisors to market data as a line in the pitch.</li>
+      <li><b>Data, not headcount reduction, will be the primary driver of earnings uplift</b>. Records of decisions, exceptions, and workflow visibility will become the start-line for automation, so uplift will show up as growth without proportional hiring (not as cuts). Even as sellers charge for data (point 3), Holdcos keep most of the uplift as traces from one company improve automation at the next.</li>
+      <li><b>AI Holdcos will begin selling to third parties</b>. I expect at least one Holdco to license its internal automation tooling to non-portfolio companies by EOY2027, given the low marginal cost of an external sale, the software-like margins, and the pipeline of future acquisitions it creates. This will start a shift of the Holdco model away from pure capital deployment towards a <u>hybrid owner-vendor complex</u>.</li>
+      <li><b>A scaled AI Holdco will IPO.</b> I expect one of the firms above to file for an IPO by EOY2027, positioned as a long-term compounder in the mold of Danaher, Constellation, or TransDigm. The first to list will earn <u>a compounder’s multiple and an AI-native company’s multiple simultaneously</u>, making its stock cheap currency for further growth &amp; acquisitions. Should this happen:
+        <ol>
+          <li>Berkshire Hathaway will acquire a stake in whichever business floats on a public exchange.</li>
+        </ol>
+      </li>
+      <li><b>Convergence with private equity</b>. To finance larger acquisitions, I expect Holdcos to borrow from multi-asset managers (see: Thrive’s Apollo-financed ADT deal). From the other side, those managers will need engineering capacity to fix their ‘zombie’ portcos in their 2018-2022 funds, and will partner with Holdcos to get it. This suggests two more possibilities:
+        <ol>
+          <li><b>Private equity will acquire a privately-owned AI Holdco</b>: for its engineering talent and already-transformed portfolio.</li>
+          <li><b>A privately-owned AI Holdco will LBO/take-private a private equity firm</b>. Buying the manager brings its fee streams (which can be redeployed into acquisitions) and the right to deploy elite engineering talent into struggling portcos.</li>
+        </ol>
+      </li>
+    </ol>
+    <p><i>Please write to me anytime with your comments and/or criticisms!</i></p>
+  </section>
+  <section id="sec-books">
+    <h3>Biography</h3>
+    <ul>
+      <li>Agassi, Andre. <i>Open: An Autobiography</i>. 2009.</li>
+      <li>Blankfein, Lloyd. <i>Streetwise: Getting to and Through Goldman Sachs</i>. 2026.</li>
+      <li>Chafkin, Max. <i>The Contrarian: Peter Thiel and Silicon Valley’s Pursuit of Power</i>. 2021.</li>
+      <li>Dell, Michael, with James Kaplan. <i>Play Nice but Win: A CEO’s Journey from Founder to Leader</i>. 2021.</li>
+      <li>Emanuel, Ari. <i>Roll the Calls: A Memoir</i>. 2026.</li>
+      <li>Givhan, Robin. <i>Make It Ours: Crashing the Gates of Culture with Virgil Abloh</i>. 2025.</li>
+      <li>Griffin, Patrick. <i>Prizefighter</i>. 2026.</li>
+      <li>Isaacson, Walter. <i>Elon Musk</i>. 2023.</li>
+      <li>Isaacson, Walter. <i>Steve Jobs</i>. 2011.</li>
+      <li>Johnson, Willis. <i>Junk to Gold: From Salvage to the World’s Largest Online Auto Auction</i>. 2014.</li>
+      <li>Knight, Phil. <i>Shoe Dog: A Memoir by the Creator of Nike</i>. 2016.</li>
+      <li>Levinson, Marc. <i>The UPS Man: James E. Casey and the Creation of Modern Logistics</i>. 2026.</li>
+      <li>Lowe, Janet. <i>Damn Right! Behind the Scenes with Berkshire Hathaway Billionaire Charlie Munger</i>. 2000.</li>
+      <li>Malone, John. <i>Born to Be Wired</i>. 2025.</li>
+      <li>Mallaby, Sebastian. <i>The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence</i>. 2026.</li>
+      <li>Meltzer, Marisa. <i>Glossy: Ambition, Beauty, and the Inside Story of Emily Weiss’s Glossier</i>. 2023.</li>
+      <li>Moehringer, J. R. <i>The Tender Bar: A Memoir</i>. 2005.</li>
+      <li>Murakami, Haruki. <i>What I Talk About When I Talk About Running</i>. 2007.</li>
+      <li>Ovitz, Michael. <i>Who Is Michael Ovitz?</i> 2018.</li>
+      <li>Robichaux, Mark. <i>Cable Cowboy: John Malone and the Rise of the Modern Cable Business</i>. 2002.</li>
+      <li>Schroeder, Alice. <i>The Snowball: Warren Buffett and the Business of Life</i>. 2008.</li>
+      <li>Schultz, Howard, and Dori Jones Yang. <i>Pour Your Heart Into It: How Starbucks Built a Company One Cup at a Time</i>. 1997.</li>
+      <li>Sharp, Isadore. <i>Four Seasons: The Story of a Business Philosophy</i>. 2009.</li>
+      <li>Soni, Jimmy. <i>The Founders: The Story of PayPal and the Entrepreneurs Who Shaped Silicon Valley</i>. 2022.</li>
+      <li>Thomson, Roy. <i>After I Was Sixty: A Chapter of Autobiography</i>. 1975.</li>
+      <li>Walton, Sam, with John Huey. <i>Sam Walton, Made in America: My Story</i>. 1992.</li>
+      <li>Zell, Sam. <i>Am I Being Too Subtle? Straight Talk from a Business Rebel</i>. 2017.</li>
+    </ul>
+    <h3>Finance</h3>
+    <ul>
+      <li>Bruck, Connie. <i>The Predators’ Ball: The Junk-Bond Raiders and the Man Who Staked Them</i>. 1988.</li>
+      <li>Buffett, Warren E. <i>Berkshire Hathaway Letters to Shareholders</i>. 1965–present.</li>
+      <li>Einhorn, David. <i>Fooling Some of the People All of the Time: A Long Short Story</i>. 2008.</li>
+      <li>Graham, Benjamin. <i>The Intelligent Investor</i>. 1949.</li>
+      <li>Jacobs, Brad. <i>How to Make a Few Billion Dollars</i>. 2024.</li>
+      <li>Klarman, Seth A. <i>Margin of Safety: Risk-Averse Value Investing Strategies for the Thoughtful Investor</i>. 1991.</li>
+      <li>Mallaby, Sebastian. <i>The Power Law: Venture Capital and the Making of the New Future</i>. 2022.</li>
+      <li>Marks, Howard. <i>The Most Important Thing: Uncommon Sense for the Thoughtful Investor</i>. 2011.</li>
+      <li>Mauboussin, Michael J. <i>More Than You Know: Finding Financial Wisdom in Unconventional Places</i>. 2006.</li>
+      <li>Munger, Charles T. <i>Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger</i>. 2023.</li>
+      <li>Ruback, Richard S., and Royce Yudkoff. <i>HBR Guide to Buying a Small Business: Think Big, Buy Small, Own Your Own Company</i>. 2017.</li>
+      <li>Sleep, Nick, and Qais Zakaria. <i>Nomad Letters: The Full Collection of the Nomad Investment Partnership Letters to Partners, 2001–2014</i>. 2026.</li>
+      <li>Thiel, Peter, with Blake Masters. <i>Zero to One: Notes on Startups, or How to Build the Future</i>. 2014.</li>
+      <li>Thorndike, William N., Jr. <i>The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success</i>. 2012.</li>
+    </ul>
+    <h3>Psychology</h3>
+    <ul>
+      <li>Cialdini, Robert B. <i>Influence: The Psychology of Persuasion</i>. 1993.</li>
+      <li>Duke, Annie. <i>Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts</i>. 2018.</li>
+      <li>Dweck, Carol S. <i>Mindset: The New Psychology of Success</i>. 2006.</li>
+      <li>Gilbert, Daniel. <i>Stumbling on Happiness</i>. 2006.</li>
+      <li>Hayes, Nicky. <i>A Little History of Psychology</i>. 2024.</li>
+      <li>Kahneman, Daniel. <i>Thinking, Fast and Slow</i>. 2011.</li>
+      <li>Kahneman, Daniel, Paul Slovic, and Amos Tversky, eds. <i>Judgment under Uncertainty: Heuristics and Biases</i>. 1982.</li>
+      <li>Lewis, Michael. <i>The Undoing Project: A Friendship That Changed Our Minds</i>. 2016.</li>
+      <li>Ross, Lee, and Richard E. Nisbett. <i>The Person and the Situation: Perspectives of Social Psychology</i>. 1991.</li>
+    </ul>
+    <h3>Other</h3>
+    <ul>
+      <li><i>The Bhagavad Gita</i>. c. 2nd century BCE.</li>
+      <li>Byrne, David. <i>Sleeping Beauties: Why Good Ideas Go Dormant and How They Wake Up</i>. 2026.</li>
+      <li>Carver, Raymond. <i>What We Talk About When We Talk About Love</i>. 1981.</li>
+      <li>Castiglione, Baldassare. <i>The Book of the Courtier</i>. 1528.</li>
+      <li>Gombrich, E. H. <i>The Story of Art</i>. 1950.</li>
+      <li>Isaacson, Walter. <i>The Innovators: How a Group of Hackers, Geniuses, and Geeks Created the Digital Revolution</i>. 2014.</li>
+      <li>Ishiguro, Kazuo. <i>The Remains of the Day</i>. 1989.</li>
+      <li>Marcus Aurelius. <i>Meditations</i>. c. 180.</li>
+      <li>Meyer, Danny. <i>Setting the Table: The Transforming Power of Hospitality in Business</i>. 2006.</li>
+      <li>Murakami, Haruki. <i>Norwegian Wood</i>. 1987.</li>
+      <li>Murakami, Haruki. <i>Sputnik Sweetheart</i>. 1999.</li>
+      <li>Ogilvy, David. <i>Confessions of an Advertising Man</i>. 1963.</li>
+      <li>Ogilvy, David. <i>Ogilvy on Advertising</i>. 1983.</li>
+      <li>Orwell, George. <i>Down and Out in Paris and London</i>. 1933.</li>
+      <li>Steinbeck, John. <i>East of Eden</i>. 1952.</li>
+      <li>Tolstoy, Leo. <i>Anna Karenina</i>. 1878.</li>
+      <li>Turgenev, Ivan. <i>On the Eve</i>. 1860.</li>
+      <li>Woolf, Virginia. <i>To the Lighthouse</i>. 1927.</li>
+    </ul>
+    <h3>Podcasts</h3>
+    <ul>
+      <li><i>Acquired</i>.</li>
+      <li><i>The Builders with Walter Isaacson</i>.</li>
+      <li><i>Diet TBPN</i>.</li>
+      <li><i>Founders</i>. David Senra.</li>
+      <li><i>How I Built This</i>.</li>
+      <li><i>Invest Like the Best</i>.</li>
+    </ul>
+  </section>
+  <section id="sec-people">
+    <h3>I Want To Emulate</h3>
+    <ul>
+      <li>Nilam Ganethiran</li>
+      <li>Sam Hinkie</li>
+      <li>Paul Buser</li>
+      <li>David Bowie</li>
+      <li>Nick Sleep</li>
+      <li>Charles T. Munger</li>
+      <li>Eliud Kipchoge</li>
+      <li>Cole Palmer</li>
+      <li>Tommy Norris</li>
+      <li>James Bond</li>
+      <li>Joshua Kushner</li>
+      <li>Micky Malka</li>
+      <li>Zach Frankel</li>
+      <li>Mark Leonard</li>
+      <li>Henry Singleton</li>
+      <li>Tom Murphy</li>
+      <li>Warren Buffett</li>
+      <li>Lou Simpson</li>
+      <li>Qais Zakaria</li>
+      <li>Terry Smith</li>
+      <li>Peter Kaufman</li>
+      <li>Chuck Akre</li>
+      <li>Patrick Collison</li>
+      <li>Michael Moritz</li>
+      <li>Peter Thiel</li>
+      <li>Marc Andreessen</li>
+      <li>Brian Chesky</li>
+      <li>Daniel Ek</li>
+      <li>Bob Iger</li>
+      <li>Will Guidara</li>
+      <li>Yvon Chouinard</li>
+      <li>Ralph Lauren</li>
+      <li>Jony Ive</li>
+      <li>Roger Federer</li>
+      <li>Sir Alex Ferguson</li>
+      <li>Rick Rubin</li>
+      <li>Pep Guardiola</li>
+      <li>Steve McQueen</li>
+      <li>Ari Emanuel</li>
+      <li>John Malone</li>
+      <li>Lloyd Blankfein</li>
+      <li>John Steinbeck</li>
+      <li>Eric Glyman</li>
+      <li>Patrick Leigh Fermor</li>
+      <li>Michael Caine</li>
+      <li>Nikesh Arora</li>
+    </ul>
+  </section>
+  <section id="sec-bio">
+    <p>Education: <a href="https://www.columbia.edu" target="_blank" rel="noopener">Columbia University</a></p>
+    <p>Experience: <a href="https://www.goldmansachs.com" target="_blank" rel="noopener">Goldman Sachs</a>, <a href="https://www.beaconsoftware.com" target="_blank" rel="noopener">Beacon Holdings</a></p>
+  </section>
+</main>
+<img class="mark" src="rider.png" alt="Charcoal sketch of a rider on a bucking horse">
+<div class="where">New York, USA&nbsp;&nbsp;<span id="t-ny"></span><br>London, UK&nbsp;&nbsp;<span id="t-ldn"></span></div>
+<script>
+  function show() {
+    var id = location.hash.slice(1); // no hash = blank homepage
+    document.body.classList.toggle("home", !id);
+    // an essay keeps its parent's link (e.g. Theses) lit in the left bar
+    var sec = document.getElementById("sec-" + id);
+    var navId = (sec && sec.dataset.nav) || id;
+    document.querySelectorAll("section, nav a").forEach(function (el) {
+      el.classList.toggle("on", el.id === "sec-" + id || (el.getAttribute("href") === "#" + navId && !el.classList.contains("name")));
+    });
+    // line the content up with its link in the left bar
+    var link = document.querySelector('nav a.on');
+    var main = document.querySelector('main');
+    main.style.paddingTop = (innerWidth > 600 && link) ? link.offsetTop + 'px' : '';
+  }
+  addEventListener("resize", show);
+  function tick() {
+    var f = function (tz) { return new Date().toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }); };
+    document.getElementById("t-ny").textContent = f("America/New_York");
+    document.getElementById("t-ldn").textContent = f("Europe/London");
+  }
+  tick();
+  setInterval(tick, 10000);
+  addEventListener("hashchange", function () { show(); scrollTo(0, 0); });
+  show();
+</script>
+</body>
+</html>
